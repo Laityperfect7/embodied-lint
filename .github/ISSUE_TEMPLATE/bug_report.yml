@@ -1,0 +1,38 @@
+name: False positive or missed finding
+description: Report a reproducible rule, loader, contract, or reporter defect.
+title: "[Bug]: "
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not upload private robot imagery, credentials, or proprietary datasets. Prefer a minimal synthetic fixture."
+  - type: input
+    id: version
+    attributes:
+      label: EmbodiedLint version
+      placeholder: 0.1.0 or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID
+      placeholder: EL203
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include generated arrays, shapes, dtypes, timestamps, command, and sanitized output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected evidence and severity
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Legitimate case or false-positive boundary
+

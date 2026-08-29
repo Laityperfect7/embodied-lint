@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Laityperfect7/embodied-lint/schemas/contract.schema.json",
+  "title": "EmbodiedLint Episode Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "sample_rate_hz",
+    "action",
+    "action_low",
+    "action_high",
+    "task_required",
+    "action_semantics",
+    "observations"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "sample_rate_hz": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "action": { "$ref": "#/$defs/signal" },
+    "action_low": {
+      "type": ["array", "null"],
+      "items": { "type": "number" }
+    },
+    "action_high": {
+      "type": ["array", "null"],
+      "items": { "type": "number" }
+    },
+    "task_required": { "type": "boolean" },
+    "action_semantics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "action_type": { "enum": ["absolute", "delta", "velocity"] },
+        "action_space": { "type": "string" },
+        "coordinate_frame": { "type": "string" },
+        "units": { "type": "array", "items": { "type": "string" } },
+        "gripper_polarity": { "type": "string" }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/signal" }
+    }
+  },
+  "$defs": {
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shape", "dtype", "required"],
+      "properties": {
+        "shape": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "dtype": { "type": "string", "minLength": 1 },
+        "required": { "type": "boolean" }
+      }
+    }
+  }
+}
+
