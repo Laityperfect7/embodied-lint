@@ -1,0 +1,8 @@
+[embodiedlint]
+min_frames = 12
+max_gap_factor = 3.0
+max_jitter_ratio = 0.20
+frozen_run_frames = 8
+stuck_action_ratio = 0.98
+rate_tolerance_ratio = 0.05
+

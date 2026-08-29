@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Laityperfect7/embodied-lint/security/advisories/new
+    about: Report unsafe input handling or data exposure privately.
+

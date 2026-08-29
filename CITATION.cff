@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If EmbodiedLint supports your research, please cite the software."
+title: "EmbodiedLint: Preflight Checks for Robot Data Contracts"
+type: software
+authors:
+  - family-names: "EmbodiedLint contributors"
+version: 0.1.0
+date-released: 2026-08-30
+url: "https://github.com/Laityperfect7/embodied-lint"
+repository-code: "https://github.com/Laityperfect7/embodied-lint"
+license: MIT
+keywords:
+  - robotics
+  - embodied AI
+  - vision-language-action
+  - data contracts
+  - data quality
+

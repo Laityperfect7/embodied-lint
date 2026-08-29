@@ -1,0 +1,38 @@
+name: Rule proposal
+description: Propose one evidence-backed preflight check.
+title: "[Rule]: "
+labels: [rule, needs-evidence]
+body:
+  - type: textarea
+    id: failure
+    attributes:
+      label: Silent failure mode
+      description: What model or robot failure does this detect before training/deployment?
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Upstream contract or evidence
+      description: Link official docs/issues when available. State assumptions explicitly.
+    validations:
+      required: true
+  - type: textarea
+    id: detection
+    attributes:
+      label: Deterministic detection method
+    validations:
+      required: true
+  - type: textarea
+    id: false_positive
+    attributes:
+      label: Legitimate cases that resemble the failure
+    validations:
+      required: true
+  - type: textarea
+    id: fixtures
+    attributes:
+      label: Corrupted and clean fixture plan
+    validations:
+      required: true
+

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Laityperfect7/embodied-lint/schemas/report.schema.json",
+  "title": "EmbodiedLint Audit Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "fingerprint",
+    "score",
+    "grade",
+    "passed",
+    "contract",
+    "summary",
+    "metrics",
+    "issues",
+    "traces"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "source": { "type": "string" },
+    "fingerprint": { "type": "string" },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "grade": { "enum": ["A", "B", "C", "D", "F"] },
+    "passed": { "type": "boolean" },
+    "contract": { "type": ["string", "null"] },
+    "summary": {
+      "type": "object",
+      "required": ["errors", "warnings"],
+      "properties": {
+        "errors": { "type": "integer", "minimum": 0 },
+        "warnings": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "metrics": { "type": "object" },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "severity",
+          "title",
+          "message",
+          "recommendation",
+          "signal",
+          "frames",
+          "evidence"
+        ],
+        "properties": {
+          "code": { "type": "string", "pattern": "^EL[0-9]{3}$" },
+          "severity": { "enum": ["info", "warning", "error"] },
+          "title": { "type": "string" },
+          "message": { "type": "string" },
+          "recommendation": { "type": "string" },
+          "signal": { "type": ["string", "null"] },
+          "frames": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "array",
+                "prefixItems": [
+                  { "type": "integer", "minimum": 0 },
+                  { "type": "integer", "minimum": 0 }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "evidence": { "type": "object" }
+        }
+      }
+    },
+    "traces": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "number" }
+      }
+    }
+  }
+}
+
